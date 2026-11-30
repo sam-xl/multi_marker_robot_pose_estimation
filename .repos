@@ -6,4 +6,4 @@ repositories:
   ament_virtualenv:
     type: git
     url: https://github.com/sam-xl/ament_virtualenv.git
-    version: 0.6.0
+    version: 972b11c2f5e75323b3074ee01398796e376dc48d # master on 2026-11-24

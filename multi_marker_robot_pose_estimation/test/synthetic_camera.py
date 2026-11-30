@@ -25,12 +25,12 @@ CAMERA_HEIGHT = 1.0
 
 
 def estimator_node(**parameters):
-    """Return the estimator with a dictionary that the test can draw with system OpenCV."""
+    """Return the estimator node with `parameters`."""
     return Node(
         package="multi_marker_robot_pose_estimation",
         executable="mm_pose_estimator",
         parameters=[
-            {"aruco_dictionary_id": "DICT_4X4_50", "marker_size": MARKER_SIZE, "fps": 0},
+            {"marker_size": MARKER_SIZE, "fps": 0},
             parameters,
         ],
     )
@@ -76,7 +76,7 @@ def render_markers(base_yaw, markers):
     rvec = cv2.Rodrigues(camera_in_world.T)[0]
     tvec = -camera_in_world.T @ camera_position
 
-    dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+    dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_ARUCO_MIP_36h12)
     side = 120
     marker_corners = np.float32([[0, 0], [side, 0], [side, side], [0, side]])
     image = np.full((HEIGHT, WIDTH), 255, dtype=np.uint8)
@@ -92,7 +92,7 @@ def render_markers(base_yaw, markers):
         )
         image_corners = cv2.projectPoints(world_corners, rvec, tvec, K, None)[0]
         homography = cv2.getPerspectiveTransform(marker_corners, np.float32(image_corners))
-        marker = cv2.aruco.drawMarker(dictionary, marker_id, side)
+        marker = cv2.aruco.generateImageMarker(dictionary, marker_id, side)
         warped = cv2.warpPerspective(marker, homography, (WIDTH, HEIGHT), borderValue=255)
         image = np.minimum(image, warped)
     return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
