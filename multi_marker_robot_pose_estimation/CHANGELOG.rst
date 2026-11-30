@@ -7,7 +7,7 @@ Forthcoming
 - Publish ``~/debug_image`` also for frames without a pose, without
   overlays, and with the camera image's header. It kept showing the
   last frame with a pose and had an empty header.
-- Fix the TF EMA dropping the TF for rotations near 180°: average the
+- Fix the TF EMA dropping the TF for rotations near 180 degrees: average the
   quaternion on the previous one's sign and renormalise it.
 - Make ``tf_alpha`` the weight of the newest estimate, as in the usual
   EMA definition; it was the weight of the previous one. Replace a value

@@ -65,7 +65,7 @@ class TestPoseOutputs(unittest.TestCase):
         rclpy.shutdown()
 
     def tf_yaw(self, stamp):
-        """Return the yaw of world → base_tf at `stamp`, once the estimator broadcast it."""
+        """Return the yaw of world -> base_tf at `stamp`, once the estimator broadcast it."""
         while not self.tf_buffer.can_transform("world", "base_tf", stamp):
             rclpy.spin_once(self.node, timeout_sec=0.05)
         q = self.tf_buffer.lookup_transform("world", "base_tf", stamp).transform.rotation
@@ -77,7 +77,7 @@ class TestPoseOutputs(unittest.TestCase):
 
     def test_tf_averages_yaws_across_the_quaternion_sign_flip(self):
         """
-        The TF settles at a yaw just below π, then gets a yaw just above π.
+        The TF settles at a yaw just below pi, then gets a yaw just above pi.
 
         Their quaternions have opposite signs, so the average is only right when the TF keeps
         them on one sign. Weighting the new yaw by tf_alpha moves the TF a quarter of the way.
@@ -89,7 +89,7 @@ class TestPoseOutputs(unittest.TestCase):
         self.assertAlmostEqual(yaw, np.pi - 0.1 + TF_ALPHA * 0.2, delta=np.radians(1.0))
 
     def test_covariance_scales_with_sigma_min_squared(self):
-        """The synthetic corners leave sub-pixel residuals, so sigma_min sets σ²."""
+        """The synthetic corners leave sub-pixel residuals, so sigma_min sets sigma^2."""
         image = render_markers(0.0, MARKERS)
         parameters = AsyncParameterClient(self.node, "mm_pose_estimator")
         self.assertTrue(parameters.wait_for_services(timeout_sec=30.0))

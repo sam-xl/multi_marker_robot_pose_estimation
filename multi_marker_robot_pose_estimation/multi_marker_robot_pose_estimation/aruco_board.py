@@ -143,10 +143,10 @@ def detect_marker_board(
 
 def pose_covariance(jacobian, imgPoints, projPoints, sigma_min) -> np.ndarray:
     """
-    Return the covariance (JᵀJ)⁻¹σ² of the [translation, rotation] pose fitted to imgPoints.
+    Return the [translation, rotation] covariance inv(J^T J)*sigma^2 of the pose fit to imgPoints.
 
-    σ² is the per-coordinate pixel noise variance, estimated from the 2N residuals over the
-    2N - 6 degrees of freedom the fit leaves, and at least sigma_min².
+    sigma^2 is the per-coordinate pixel noise variance, estimated from the 2N residuals over the
+    2N - 6 degrees of freedom the fit leaves, and at least sigma_min^2.
     See docs/pose_estimation.tex and
     https://stackoverflow.com/questions/36618269/uncertainty-on-pose-estimate-when-minimizing-measurement-errors
     """

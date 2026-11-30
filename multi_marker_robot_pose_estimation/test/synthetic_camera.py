@@ -69,7 +69,7 @@ def render_markers(base_yaw, markers):
     Render `markers`, [(marker_id, (x, y)), ...] flat on z = 0, for a base with `base_yaw`.
 
     The base, and its camera, are CAMERA_HEIGHT above the world origin. The camera looks down
-    (base_link rotated by π about x), so camera-in-world is RZ(base_yaw) @ RX(π).
+    (base_link rotated by pi about x), so camera-in-world is RZ(base_yaw) @ RX(pi).
     """
     camera_in_world = euler2mat(np.pi, 0.0, base_yaw)
     camera_position = np.array([0.0, 0.0, CAMERA_HEIGHT])
