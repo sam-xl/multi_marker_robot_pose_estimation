@@ -69,7 +69,7 @@ Provides a service to estimate the pose based on a single specified ArUco marker
 #### Subscribed Topics
 
 - `/tf{,_static}` ([tf2_msgs/msg/TFMessage](https://docs.ros.org/en/jazzy/p/tf2_msgs/msg/TFMessage.html))\
-  This nodes listens to the TF topics to keep it's own TF Buffer.
+  This node listens to the TF topics to keep its own TF Buffer.
 
 - `/aruco/markers` ([aruco_interfaces/msg/ArucoMarkers](https://github.com/sam-xl/ros2-aruco-pose-estimation/blob/main/aruco_interfaces/msg/ArucoMarkers.msg))\
   The ArUco marker detections.
