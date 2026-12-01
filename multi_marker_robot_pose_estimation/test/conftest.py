@@ -1,33 +1,6 @@
-import site
-import sys
-import sysconfig
-from pathlib import Path
-
-from ament_index_python.packages import get_package_share_directory
-
-PACKAGE_NAME = "multi_marker_robot_pose_estimation"
-
-
-def virtualenv_site_packages() -> Path:
-    """Return the site-packages directory of the virtualenv built by ament_virtualenv."""
-    virtualenv_root = Path(get_package_share_directory(PACKAGE_NAME)) / "venv"
-    return Path(sysconfig.get_path("purelib", scheme="venv", vars={"base": str(virtualenv_root)}))
-
-
-# ament_virtualenv only wraps the installed console scripts, so pytest runs on the system
-# interpreter, which has rosdep's python3-opencv 4.6. Put the virtualenv's packages, with the
-# OpenCV pinned in requirements.txt, ahead of the system ones before anything imports cv2.
-_site_packages = virtualenv_site_packages()
-if not _site_packages.is_dir():
-    raise RuntimeError(f"No virtualenv at {_site_packages}; build the package before testing it.")
-_system_path = list(sys.path)
-site.addsitedir(str(_site_packages))  # appends, and also runs the virtualenv's .pth files
-sys.path[:] = [p for p in sys.path if p not in _system_path] + _system_path
-
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-import cv2
 import numpy as np
 import pytest
 import yaml
@@ -110,4 +83,8 @@ def camera_intrinsics():
 
 @pytest.fixture
 def aruco_dict():
+    # Imported here: ament_virtualenv_pytest puts the virtualenv on sys.path only after
+    # conftest.py is loaded, so a module-level import would get the system OpenCV.
+    import cv2
+
     return cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_ARUCO_MIP_36h12)

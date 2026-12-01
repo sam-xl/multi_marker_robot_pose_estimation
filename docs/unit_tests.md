@@ -19,7 +19,7 @@ For a quicker loop after sourcing:
 python3 -m pytest src/multi_marker_robot_pose_estimation/multi_marker_robot_pose_estimation/test -v
 ```
 
-Either way, build the package first: the tests use the virtualenv the build creates (see below).
+Either way, build the package first. The build installs the OpenCV pinned in `requirements.txt` into a virtualenv, and the `ament_virtualenv_pytest` plugin runs the tests in it.
 
 The tests use pytest only and need no extra dependencies. They must pass `ruff check` and `ruff format --check`, using the repository's `pyproject.toml`, the same as the rest of the code.
 
