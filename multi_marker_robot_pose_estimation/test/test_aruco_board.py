@@ -210,7 +210,8 @@ def test_estimate_camera_pose_synthetic(camera_intrinsics):
     obj_points = world_points.reshape(-1, 1, 3).astype(np.float32)
     img_points = img_points.reshape(-1, 1, 2).astype(np.float32)
 
-    result = estimate_camera_pose(obj_points, img_points, K, dist)
+    # The node's default; the pose doesn't depend on it, only the covariance does.
+    result = estimate_camera_pose(obj_points, img_points, K, dist, sigma_min=0.5)
 
     assert result is not None
     M = pose_to_matrix(result.pose)
