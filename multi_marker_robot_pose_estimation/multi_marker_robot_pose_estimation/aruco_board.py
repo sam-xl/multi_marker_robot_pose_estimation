@@ -110,18 +110,23 @@ def select_inlier_corners(
     frame=None,
 ) -> np.ndarray:
     """
-    Return which corners in objPoints and imgPoints agree on one pose, found by RANSAC.
+    Return which corners in objPoints and imgPoints agree on one pose, found by USAC.
 
     A corner agrees with a pose when it reprojects within reprojection_error pixels.
+    For PnP, OpenCV's USAC ends with a least-squares polisher that refits the pose to the
+    inliers and re-checks every corner against it, so the inliers agree with the refit,
+    not with the pose of a minimal sample:
+    https://github.com/opencv/opencv/blob/4.8.0/modules/calib3d/src/usac/ransac_solvers.cpp#L1343-L1347
     """
+    usac_params = cv2.UsacParams()
+    usac_params.threshold = reprojection_error
     inliers = np.zeros(len(objPoints), dtype=bool)
-    success, _, _, inlier_indices = cv2.solvePnPRansac(
+    success, _, _, _, inlier_indices = cv2.solvePnPRansac(
         objPoints,
         imgPoints,
         matrix_coefficients,
         distortion_coefficients,
-        reprojectionError=reprojection_error,
-        flags=cv2.SOLVEPNP_SQPNP,
+        params=usac_params,
     )
     if success and inlier_indices is not None:
         inliers[inlier_indices.ravel()] = True
