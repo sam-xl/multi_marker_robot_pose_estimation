@@ -129,7 +129,7 @@ Provides robot pose estimation based on all available aruco marker reference TFs
   Lower bound on the per-coordinate pixel noise $\sigma$ of the pose covariance, in pixels. Defaults to `0.5`. Raising it raises the covariance of frames with small reprojection errors, such as single-marker frames that fit by chance. Measure it as the noise of a static camera's corner detections, or take the camera calibration RMS error.
 
 - `reprojection_error` (double)\
-  Largest reprojection error, in pixels, of a marker corner that agrees with the pose. Defaults to `12.0`. `cv2.solvePnPRansac` finds the pose that the most corners agree with, and only those corners go into the published pose. Lowering it rejects more corners as outliers. The default suits 640×480 images; scale it with the image width.
+  Largest reprojection error, in pixels, of a marker corner that agrees with the pose. Defaults to `12.0`. OpenCV's USAC (`cv2.solvePnPRansac` with `cv2.UsacParams`) finds the pose that the most corners agree with, and only those corners go into the published pose. Lowering it rejects more corners as outliers. The default suits 640×480 images; scale it with the image width.
 
 - `min_markers` (int)\
   Fewest markers whose corners must agree on a pose for it to be published. A marker counts when at least one of its corners agrees. Defaults to `3`. With 1 or 2 small markers, the pose can flip between the two fits of a square.

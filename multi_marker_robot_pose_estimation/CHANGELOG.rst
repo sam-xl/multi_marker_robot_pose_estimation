@@ -17,8 +17,8 @@ Forthcoming
   2N - 6 residual degrees of freedom, floored by the new ``sigma_min``
   parameter. It was half the noise variance for a single marker.
 - Fit the pose only to the marker corners that agree on it, found with
-  ``cv2.solvePnPRansac``, and publish no pose when they come from fewer
-  than ``min_markers`` markers. The new ``reprojection_error`` parameter
+  OpenCV's USAC (``cv2.solvePnPRansac`` with ``cv2.UsacParams``), and
+  publish no pose when they come from fewer than ``min_markers`` markers. The new ``reprojection_error`` parameter
   sets the agreement threshold. Rejected corners are circled red on
   ``~/debug_image``.
 - Remove the marker area (400 px²) and squareness filters. The outlier
