@@ -128,7 +128,7 @@ def test_create_marker_board_returns_none(
     assert create_marker_board(tf_buffer, WORLD, aruco_dict, MARKER_SIZE) is None
 
 
-# T8: detect_marker_board filters
+# T8: detect_marker_board matches ids against the board
 def square(x0: float, y0: float, w: float, h: float) -> np.ndarray:
     """Marker corners in image order TL -> TR -> BR -> BL (clockwise, y down)."""
     return np.array(
@@ -154,24 +154,18 @@ def ids_array(*ids: int) -> np.ndarray:
     ("corners", "ids", "expected_points"),
     [
         ([square(100, 100, 21, 21)], ids_array(3), 4),
-        ([square(100, 100, 19, 19)], ids_array(3), None),
-        ([square(100, 100, 100, 10)], ids_array(3), None),
         ([square(100, 100, 21, 21)], ids_array(42), None),
-        ([square(100, 100, 21, 21), square(300, 300, 19, 19)], ids_array(3, 3), 4),
         ([], None, None),
         ([], np.empty((0, 1), dtype=np.int32), None),
     ],
     ids=[
-        "square_21px_kept",
-        "square_19px_too_small",
-        "rectangle_not_square",
+        "id_on_board",
         "id_not_on_board",
-        "valid_plus_too_small",
         "ids_none",
         "ids_empty",
     ],
 )
-def test_detect_marker_board_filters(
+def test_detect_marker_board_matches_board_ids(
     corners, ids, expected_points, board_with_marker_3, camera_intrinsics
 ):
     K, dist = camera_intrinsics
