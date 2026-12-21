@@ -123,7 +123,16 @@ Provides robot pose estimation based on all available aruco marker reference TFs
   Frame as which to publish TF. If empty, no TF is published. This is useful if another node is already publishing the actual `world`->`base_frame_id` transformation.
 
 - `tf_alpha` (double)\
-  Parameter of EMA filter for TF broadcaster. Defaults to `0.85`. This increases accuracy by averaging over multiple frames, provided that the robot is stationary.
+  Weight $\alpha$ of the newest estimate in the exponential moving average of the TF, $\alpha * q_{\mathrm{new}} + (1 - \alpha) * q_{\mathrm{prev}}$. Defaults to `0.15`, from `0.01` to `1`. `1` disables smoothing; lowering it averages over more frames (about $1/\alpha$), which increases accuracy while the robot is stationary and makes the TF lag while it moves. `~/pose` is not smoothed.
+
+- `sigma_min` (double)\
+  Lower bound on the per-coordinate pixel noise $\sigma$ of the pose covariance, in pixels. Defaults to `0.5`. Raising it raises the covariance of frames with small reprojection errors, such as single-marker frames that fit by chance. Measure it as the noise of a static camera's corner detections, or take the camera calibration RMS error.
+
+- `reprojection_error` (double)\
+  Largest reprojection error, in pixels, of a marker corner that agrees with the pose. Defaults to `12.0`. OpenCV's USAC (`cv2.solvePnPRansac` with `cv2.UsacParams`) finds the pose that the most corners agree with, and only those corners go into the published pose. Lowering it rejects more corners as outliers. The default suits 640×480 images; scale it with the image width.
+
+- `min_markers` (int)\
+  Fewest markers whose corners must agree on a pose for it to be published. A marker counts when at least one of its corners agrees. Defaults to `3`. With 1 or 2 small markers, the pose can flip between the two fits of a square.
 
 - `fps` (double)\
   Maximum frames per second to process. Defaults to `5`.
